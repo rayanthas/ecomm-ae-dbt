@@ -1,0 +1,10 @@
+# Product details by product id; grain one row per product_id, Contains product cost, category, brand, retail price etc.
+version: 2
+
+models:
+  - name: dim_products
+    columns:
+      - name: product_id
+        tests:
+          - unique
+          - not_null

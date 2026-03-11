@@ -1,0 +1,24 @@
+# Revenue by order created date and product category; one row per order_date + category; includes revenue, orders, order items and customers by category
+version: 2
+models:
+  - name: fct_daily_revenue_by_category
+    data_tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns:
+              - order_date
+              - category
+    columns:
+      - name: order_date
+        description: order created date
+        tests:
+          - not_null
+      - name: category
+        description: product category
+        tests:
+          - not_null
+      - name: revenue
+        description: daily revenue for the category
+          
+
+          

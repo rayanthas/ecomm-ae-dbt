@@ -1,0 +1,23 @@
+# Details by order item id; grain one row per order_item; contains order_id, product_id, user_id, status, created, shipped, sale price, item revenue, delivered and returned dates.
+version: 2
+
+models:
+  - name: fct_order_items
+    columns:
+      - name: order_item_id
+        tests:
+          - not_null
+          - unique
+      - name: order_id
+        tests:
+          - not_null
+      - name: user_id
+        tests:
+          - not_null
+      - name: product_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_products')
+                field: product_id

@@ -1,0 +1,24 @@
+# Order details by order id; one row per order_id; contains revenue, num of items, user_id, status, created, shipped, delivered and returned dates.
+version: 2
+
+models:
+  - name: fct_orders
+    columns:
+      - name: order_id
+        description: unique order identifier
+        tests:
+          - not_null
+          - unique
+      - name: user_id
+        tests:
+          - not_null
+      - name: order_date
+        description: order created date
+        tests:
+          - not_null
+      - name: revenue
+        description: order revenue
+        tests:
+          - not_null
+      - name: items_delta
+        description: difference between number of items in the orders staging table and order items staging table

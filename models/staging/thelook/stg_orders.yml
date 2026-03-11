@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_orders
+    description: Order staging model (one row per order_id) sourced from the look.orders. Renames/ standardizes timestamp fields and derives order_date from created at for consistent downstream joins.
+    columns:
+      - name: order_id
+        tests:
+          - not_null
+          - unique
+      - name: user_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_users')
+              field: user_id

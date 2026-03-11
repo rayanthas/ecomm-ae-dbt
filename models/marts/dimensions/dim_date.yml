@@ -1,0 +1,19 @@
+# Series of dates from January 15 2019 to 04th February 2026; grain one row per date; contains various date sections.
+version: 2
+
+models:
+  - name: dim_dates
+    columns:
+      - name: date_day
+        description: calendar date
+        tests:
+          - not_null
+          - unique
+      - name: day_of_week
+        description: numeric between 1 and 7
+      - name: day_name
+        description: name of day between Sunday and Saturday
+      - name: is_weekend
+        description: is saturday or sunday
+          
+          

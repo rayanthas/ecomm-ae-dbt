@@ -40,3 +40,8 @@ models:
     # Applies to all files under models/example/
     example:
       +materialized: table
+
+seeds:
+  ecomm-ae-dbt:
+    gender_map:
+      +quote_columns: false

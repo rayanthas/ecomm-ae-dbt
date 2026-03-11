@@ -1,0 +1,48 @@
+version: 2
+
+sources:
+  - name: thelook
+    database: bigquery-public-data
+    schema: thelook_ecommerce 
+    tables:
+      - name: orders
+        columns:
+          - name: order_id
+            description: unique order identifier
+            tests:
+              - not_null
+              - unique
+          - name: user_id
+            description: unique user identifier
+            tests:
+              - not_null
+      - name: order_items
+        columns:
+          - name: id
+            description: unique code for order detail
+            tests:
+              - unique
+              - not_null
+          - name: order_id
+            description: unique order identifier
+            tests:
+              - not_null
+          - name: user_id
+            description: unique user identifier
+            tests:
+              - not_null
+      - name: users
+        columns:
+          - name: id
+            description: unique user identifier
+            tests:
+              - unique
+              - not_null
+      - name: products
+        columns:
+          - name: id
+            description: unique product identifier
+            tests:
+              - unique
+              - not_null
+

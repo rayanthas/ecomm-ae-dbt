@@ -1,0 +1,22 @@
+version: 2
+
+models:
+  - name: stg_order_items
+    description: Order item staging model (one row per order_item_id) sourced from thelook.order_items. Standardizes timestamp fields and defines item_revenue from sale_price.
+    columns:
+      - name: order_item_id
+        tests:
+          - not_null
+          - unique
+      - name: order_id
+        tests:
+          - not_null
+          - relationships:
+              field: order_id
+              to: ref('stg_orders')
+      - name: user_id
+        tests:
+          - not_null
+          - relationships:
+              field: user_id
+              to: ref('stg_users')

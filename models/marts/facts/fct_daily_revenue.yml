@@ -1,0 +1,26 @@
+# Revenue by order created date; one row per order_date; includes revenue, orders, order items and customers
+version: 2
+
+models:
+  - name: fct_daily_revenue
+    columns:
+      - name: order_date
+        description:  order created date
+        tests:
+          - unique
+          - not_null
+      - name: revenue
+        description: revenue for the day
+        tests:
+          - not_null
+      - name: orders
+        description: orders for the day
+        tests:
+          - not_null
+      - name: customers
+        description: customers making purchases on the day
+        tests:
+          - not_null
+      - name: order_items
+        tests:
+          - not_null

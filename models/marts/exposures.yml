@@ -1,0 +1,17 @@
+version: 2
+
+exposures:
+  - name: daily_kpi_report
+    owner: 
+      name: rayantha
+    type: dashboard
+    depends_on:
+    - ref('rpt_daily_kpis')
+  - name: retention_report
+    owner:
+      name: rayantha
+    type: dashboard
+    depends_on:
+      - ref('fct_cohort_retention')
+      - ref('rpt_cohort_retention_heatmap')
+    

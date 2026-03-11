@@ -1,0 +1,24 @@
+# Daily KPIs by order created date; one row per order_date; includes revenue, orders, customers, order_items.
+version: 2
+models:
+  - name: rpt_daily_kpis
+    columns:
+      - name: order_date
+        description: order created date
+        tests:
+          - unique
+          - not_null
+      - name: revenue
+        tests:
+          - not_null
+      - name: orders
+        tests:
+          - not_null
+      - name: order_items
+        tests:
+          - not_null
+      - name: customers
+        tests:
+          - not_null
+      - name: yearmonth
+        description: six character combination denoting year and month

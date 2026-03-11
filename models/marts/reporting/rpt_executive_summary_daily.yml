@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: rpt_executive_summary_daily
+    tests:
+      - dbt_utils.expression_is_true:
+          name: revenue_greater_than_0
+          arguments:
+            expression: revenue >= 0
+      - dbt_utils.expression_is_true:
+          name: orders_greater_than_0
+          arguments:
+            expression: orders >= 0            
+      - dbt_utils.expression_is_true:
+          name: customers_greater_than_0
+          arguments:
+            expression: customers >= 0
+      - dbt_utils.expression_is_true:
+          name: order_items_greater_than_0
+          arguments:
+            expression: order_items >= 0            
+    columns:
+      - name: order_date
+        tests:
+          - not_null
+          - unique
+      - name: revenue
+        tests:
+          - not_null
+      - name: orders
+        tests:
+          - not_null
+      - name: customers
+        tests:
+          - not_null
+      - name: order_items
+        tests:
+          - not_null
+       
+          
